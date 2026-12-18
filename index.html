@@ -38,7 +38,7 @@ const H=[{"c": "snow-k7", "k": "1번 조각", "t": "이 문장의 주인공입�
 try{got=JSON.parse(localStorage.getItem('hint-got2')||'[]').filter(c=>H.some(h=>h.c===c))}catch(e){}
 let cur=null,pick='';
 const bar=()=>{$('g').innerHTML=H.map(h=>'<i class="'+(got.includes(h.c)?'on':'')+'"></i>').join('');
- $('n').textContent='이 휴대전화로 찾은 힌트 '+got.length+' / 12. 같은 조직 동료와 힌트를 모은 뒤, 오후 4시 40분까지 구글폼에 개인별로 제출해 주세요.'};
+ $('n').textContent='이 휴대전화로 찾은 힌트 '+got.length+' / 12. 같은 부서 동료와 힌트를 모은 뒤, 오후 4시 40분까지 구글폼에 개인별로 제출해 주세요.'};
 const hint=i=>{$('k').textContent='정답! 힌트 '+(i+1)+' · '+cur.k;$('t').textContent=cur.t;$('b').textContent=cur.b;$('b').hidden=false;$('o').hidden=true;$('m').textContent='';$('c').hidden=false;$('c').textContent='동료에게 보낼 힌트 복사';$('x').className='';void $('x').offsetWidth;$('x').className='open';bar()};
 const show=()=>{const q=(location.hash.slice(1)||new URLSearchParams(location.search).get('c')||pick||'');const i=H.findIndex(h=>h.c===q);cur=i<0?null:H[i];$('m').textContent='';$('c').hidden=true;$('o').hidden=!cur;bar();
  if(!cur){$('k').textContent='힌트를 찾아 주세요';$('t').textContent='행사장의 QR을 스캔해 주세요';$('b').hidden=false;$('b').textContent='QR 카드에 적힌 힌트 번호를 눌러 주세요.';$('t').textContent='힌트 번호를 골라 주세요';$('o').hidden=false;$('o').style.gridTemplateColumns='repeat(4,1fr)';$('o').replaceChildren(...H.map((h,j)=>{const b=document.createElement('button');b.textContent=(j+1)+'번';b.onclick=()=>{pick=h.c;show()};return b}));return}$('o').style.gridTemplateColumns='';
